@@ -1,0 +1,41 @@
+[project]
+name = "wallet-dispute-resolution"
+version = "0.1.0"
+description = "Digital Wallets Multi-Modal Dispute & Chargeback Resolution Agent with Redis Streams, Postgres/Qdrant, FastMCP, LangGraph HITL >$500 Gate, and Arize Phoenix"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "litellm>=1.55.0",
+    "langgraph>=0.2.60",
+    "langgraph-checkpoint-postgres>=2.0.10",
+    "psycopg[binary,pool]>=3.2.0",
+    "pgvector>=0.3.6",
+    "qdrant-client>=1.12.0",
+    "redis>=5.2.0",
+    "mcp<2",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "docling>=2.15.0",
+    "pypdf>=5.1.0",
+    "reportlab>=4.2.5",
+    "pillow>=11.0.0",
+    "streamlit>=1.41.0",
+    "plotly>=5.24.0",
+    "pandas>=2.2.3",
+    "numpy>=1.26.4",
+    "deepeval>=2.1.0",
+    "arize-phoenix-otel>=0.7.0",
+    "opentelemetry-sdk>=1.29.0",
+    "opentelemetry-exporter-otlp>=1.29.0",
+    "openinference-instrumentation-litellm>=0.1.12",
+    "openinference-instrumentation-langchain>=0.1.30",
+    "httpx>=0.28.0",
+    "rich>=13.9.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wallet_dispute_resolution", "src/common"]

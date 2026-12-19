@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aistack-postgres
+    environment:
+      POSTGRES_USER: ai_admin
+      POSTGRES_PASSWORD: ai_password
+      POSTGRES_DB: aistack
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_admin -d aistack"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: aistack-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    container_name: aistack-redis
+    ports:
+      - "6379:6379"
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: aistack-phoenix
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"
+    ports:
+      - "6006:6006"
+      - "4317:4317"
+
+volumes:
+  postgres_data:
+  qdrant_data:
