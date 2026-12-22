@@ -108,6 +108,7 @@ Respond ONLY with valid JSON matching these keys:
         api_base=settings.ollama_api_base,
         format="json",
         temperature=0.1,
+        timeout=900,
     )
     raw = resp.choices[0].message.content.strip()
     parsed = TriageDecisionSchema.model_validate_json(raw)

@@ -24,6 +24,8 @@ class OllamaDeepEvalJudge(DeepEvalBaseLLM):
             messages=[{"role": "user", "content": prompt}],
             api_base=settings.ollama_api_base,
             temperature=0.0,
+            timeout=300,
+            extra_body={"think": False},
         )
         return resp.choices[0].message.content or ""
 

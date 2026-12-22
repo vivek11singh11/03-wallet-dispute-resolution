@@ -1,0 +1,115 @@
+{
+  "project": "03-wallet-dispute-resolution",
+  "models_compared": [
+    "ollama/qwen2.5:3b",
+    "ollama/qwen3:8b"
+  ],
+  "aggregate": {
+    "ollama/qwen2.5:3b": {
+      "accuracy": 0.4,
+      "avg_faithfulness": 0.46,
+      "avg_latency_sec": 30.25
+    },
+    "ollama/qwen3:8b": {
+      "accuracy": 0.6,
+      "avg_faithfulness": 0.633,
+      "avg_latency_sec": 439.17
+    }
+  },
+  "details": {
+    "ollama/qwen2.5:3b": [
+      {
+        "dispute_id": "DSP-2026-001",
+        "expected_action": "REFUND",
+        "actual_action": "REFUND",
+        "exact_match": true,
+        "hitl_triggered": true,
+        "faithfulness_score": 0.8,
+        "latency_sec": 33.99
+      },
+      {
+        "dispute_id": "DSP-2026-002",
+        "expected_action": "DENY_CLAIM",
+        "actual_action": "DENY_CLAIM",
+        "exact_match": true,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.5,
+        "latency_sec": 32.27
+      },
+      {
+        "dispute_id": "DSP-2026-003",
+        "expected_action": "PLACE_HOLD",
+        "actual_action": "DENY_CLAIM",
+        "exact_match": false,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.667,
+        "latency_sec": 29.79
+      },
+      {
+        "dispute_id": "DSP-2026-004",
+        "expected_action": "REFUND",
+        "actual_action": "DENY_CLAIM",
+        "exact_match": false,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.0,
+        "latency_sec": 27.65
+      },
+      {
+        "dispute_id": "DSP-2026-005",
+        "expected_action": "REFUND",
+        "actual_action": "DENY_CLAIM",
+        "exact_match": false,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.333,
+        "latency_sec": 27.56
+      }
+    ],
+    "ollama/qwen3:8b": [
+      {
+        "dispute_id": "DSP-2026-001",
+        "expected_action": "REFUND",
+        "actual_action": "REFUND",
+        "exact_match": true,
+        "hitl_triggered": true,
+        "faithfulness_score": 0.667,
+        "latency_sec": 252.25
+      },
+      {
+        "dispute_id": "DSP-2026-002",
+        "expected_action": "DENY_CLAIM",
+        "actual_action": "PLACE_HOLD",
+        "exact_match": false,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.0,
+        "latency_sec": 557.4
+      },
+      {
+        "dispute_id": "DSP-2026-003",
+        "expected_action": "PLACE_HOLD",
+        "actual_action": "REFUND",
+        "exact_match": false,
+        "hitl_triggered": false,
+        "faithfulness_score": 0.75,
+        "latency_sec": 367.98
+      },
+      {
+        "dispute_id": "DSP-2026-004",
+        "expected_action": "REFUND",
+        "actual_action": "REFUND",
+        "exact_match": true,
+        "hitl_triggered": false,
+        "faithfulness_score": 1.0,
+        "latency_sec": 439.14
+      },
+      {
+        "dispute_id": "DSP-2026-005",
+        "expected_action": "REFUND",
+        "actual_action": "REFUND",
+        "exact_match": true,
+        "hitl_triggered": true,
+        "faithfulness_score": 0.75,
+        "latency_sec": 579.06
+      }
+    ]
+  }
+}
