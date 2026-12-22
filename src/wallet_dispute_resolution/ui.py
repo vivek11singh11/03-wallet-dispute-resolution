@@ -78,7 +78,7 @@ def stream_via_fastapi(dispute_id: str, model_name: str) -> tuple[list[dict], di
     return events, final_payload
 
 with st.sidebar:
-    st.title("??? Ops Control Plane")
+    st.title("🛡️ Ops Control Plane")
     selected_model = st.selectbox(
         "Adjudication LLM",
         [settings.default_model, settings.reasoning_benchmark_model],
@@ -88,7 +88,7 @@ with st.sidebar:
     use_sse = st.toggle("Stream via FastAPI SSE (:8003)", value=True)
     reviewer_name = st.text_input("Senior Analyst ID", value="LEAD_ANALYST_SINGH")
 
-    if st.button("?? Reset & Re-Seed All 5 Cases", use_container_width=True):
+    if st.button("🔄 Reset & Re-Seed All 5 Cases", use_container_width=True):
         with st.spinner("Re-seeding Postgres, pgvector, Qdrant & Redis..."):
             stats = run_ingestion()
         st.session_state.clear()
@@ -99,10 +99,10 @@ with st.sidebar:
     r_client = redis.from_url(settings.redis_url, decode_responses=True)
     st.caption(f"Redis Stream (`{settings.redis_stream_key}`): **{r_client.xlen(settings.redis_stream_key)}** events")
     st.caption(f"HITL Escalation Gate: **>${settings.hitl_payout_threshold_usd:.2f}**")
-    st.markdown("?? [Open Arize Phoenix Traces](http://localhost:6006)")
-    st.markdown("? [Open FastAPI Swagger Docs](http://127.0.0)")
+    st.markdown("🔭 [Open Arize Phoenix Traces](http://localhost:6006)")
+    st.markdown("⚡ [Open FastAPI Swagger Docs](http://127.0.0)")
 
-st.title("?? Digital Wallet Chargeback & Multi-Modal Dispute Command Center")
+st.title("💳 Digital Wallet Chargeback & Multi-Modal Dispute Command Center")
 
 cases = load_all_cases()
 if not cases:
@@ -123,9 +123,9 @@ k4.metric("Adjudicated / Held", f"{resolved_cnt} / {len(df_cases)}")
 k5.metric("Avg Acoustic Stress", f"{avg_stress:.2f}")
 
 tab_ops, tab_bench, tab_audit = st.tabs([
-    "?? Dispute Triage & HITL Workbench",
-    "?? Model Benchmark & DeepEval Analytics",
-    "?? Immutable Ledger Audit Log",
+    "🎯 Dispute Triage & HITL Workbench",
+    "📊 Model Benchmark & DeepEval Analytics",
+    "📜 Immutable Ledger Audit Log",
 ])
 
 with tab_ops:
@@ -140,7 +140,7 @@ with tab_ops:
     )
 
     case_map = {
-        f"{r['dispute_id']} ? {r['merchant_name']} (${r['claimed_amount_usd']:,.2f}) [{r['status']}]": r["dispute_id"]
+        f"{r['dispute_id']} — {r['merchant_name']} (${r['claimed_amount_usd']:,.2f}) [{r['status']}]": r["dispute_id"]
         for r in cases
     }
     selected_label = st.selectbox("Inspect & Adjudicate Case", list(case_map.keys()))
@@ -150,7 +150,7 @@ with tab_ops:
     left_col, right_col = st.columns([1.15, 1.0])
 
     with left_col:
-        st.markdown("#### ?? Multi-Modal Evidence & Risk Signals")
+        st.markdown("#### 🧾 Multi-Modal Evidence & Risk Signals")
         ev_rcpt, ev_aud, ev_chat, ev_ring, ev_radar = st.tabs([
             "Receipt + OCR", "Voice + Stress", "Support Chat", "Device Ring CTE", "Risk Radar"
         ])
@@ -188,8 +188,8 @@ with tab_ops:
             st.plotly_chart(fig_radar, use_container_width=True)
 
     with right_col:
-        st.markdown("#### ?? LangGraph Multi-Modal Adjudication & HITL Gate")
-        if st.button("?? Execute Live Triage Pipeline", type="primary", use_container_width=True):
+        st.markdown("#### 🤖 LangGraph Multi-Modal Adjudication & HITL Gate")
+        if st.button("▶️ Execute Live Triage Pipeline", type="primary", use_container_width=True):
             with st.status(f"Running LangGraph on {dispute_id} via {selected_model}...", expanded=True) as status_box:
                 if use_sse:
                     try:
@@ -223,12 +223,12 @@ with tab_ops:
                 st.warning("**Fraud Signals:** " + ", ".join(res["fraud_signals"]))
 
         if ctx["status"] == "PENDING_HITL":
-            st.error(f"?? **HITL GATE ACTIVE:** Refund of **${ctx['claimed_amount_usd']:,.2f}** exceeds the **${settings.hitl_payout_threshold_usd:,.2f}** autonomous limit.")
+            st.error(f"🛑 **HITL GATE ACTIVE:** Refund of **${ctx['claimed_amount_usd']:,.2f}** exceeds the **${settings.hitl_payout_threshold_usd:,.2f}** autonomous limit.")
             h1, h2 = st.columns(2)
-            if h1.button("? Approve & Settle Refund", type="primary", use_container_width=True):
+            if h1.button("✅ Approve & Settle Refund", type="primary", use_container_width=True):
                 resume_hitl_decision(dispute_id, approved=True, reviewer=reviewer_name)
                 st.rerun()
-            if h2.button("? Reject & Deny Claim", use_container_width=True):
+            if h2.button("❌ Reject & Deny Claim", use_container_width=True):
                 resume_hitl_decision(dispute_id, approved=False, reviewer=reviewer_name)
                 st.rerun()
         elif ctx.get("resolution_memo"):
