@@ -61,8 +61,7 @@ def multimodal_adjudicate_node(state: DisputeState) -> dict[str, Any]:
     policies = state["policies"]
     model = state.get("model_name") or settings.default_model
 
-    policy_summary = "
-".join(
+    policy_summary = "\n".join(
         f"- [{p.get('policy_id')}] {p.get('title')}: {p.get('rule_text')}"
         for p in policies
     )
@@ -81,11 +80,9 @@ DISPUTE CASE:
 - Connected Device Ring Hops: {ring_count} ({json.dumps(ctx.get('device_ring_exposure', []))})
 
 MULTIMODAL EVIDENCE:
-- Receipt OCR Text:
-{ctx['receipt_ocr_text']}
+- Receipt OCR Text:\n{ctx['receipt_ocr_text']}
 - Customer Voice Transcript (Acoustic Stress={ctx['acoustic_stress_score']}): "{ctx['audio_transcript']}"
-- Support Chat Log:
-{ctx['chat_log_excerpt']}
+- Support Chat Log:\n{ctx['chat_log_excerpt']}
 
 APPLICABLE CHARGEBACK POLICIES:
 {policy_summary}
