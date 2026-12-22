@@ -1,6 +1,6 @@
-# 03 ? Multi-Modal Digital Wallet Dispute & Chargeback Resolution Agent
+# 03 - Multi-Modal Digital Wallet Dispute & Chargeback Resolution Agent
 
-> **End-to-End 7-Layer Agentic AI Stack:** PostgreSQL (`pgvector` + Recursive Device-Ring CTE) ? Qdrant Policy RAG ? Redis Streams ? FastMCP Ledger Tools ? LangGraph `$500` HITL Gate ? Arize Phoenix OpenTelemetry ? FastAPI SSE & Streamlit Command Center
+> **End-to-End 7-Layer Agentic AI Stack:** PostgreSQL (`pgvector` + Recursive Device-Ring CTE) | Qdrant Policy RAG | Redis Streams | FastMCP Ledger Tools | LangGraph `$500` HITL Gate | Arize Phoenix OpenTelemetry | FastAPI SSE & Streamlit Command Center
 
 ## System Architecture Flow
 
