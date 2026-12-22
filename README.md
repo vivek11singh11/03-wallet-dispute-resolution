@@ -20,22 +20,22 @@ flowchart LR
 ## Live Application & Telemetry Showcase
 
 ### 1. Chargeback & Multi-Modal Dispute Command Center
-![1. Chargeback & Multi-Modal Dispute Command Center](docs/screenshots/Digital%20Wallet%20Chargeback%20-%20Multimodal%20Dispute%20Command%20Center.png)
+![1. Chargeback & Multi-Modal Dispute Command Center](docs/screenshots/01_command_center.png)
 
-### 2. LangGraph Multi-Modal Adjudication & HITL Settlement (`DSP-2026-001`)
-![2. LangGraph Multi-Modal Adjudication & HITL Settlement (`DSP-2026-001`)](docs/screenshots/Multi-Modal%20adjudication%20%26%20HILT%20Gate1.png)
+### 2. LangGraph Multi-Modal Adjudication & HITL Settlement (DSP-2026-001)
+![2. LangGraph Multi-Modal Adjudication & HITL Settlement (DSP-2026-001)](docs/screenshots/02_hitl_gate_settled.png)
 
-### 3. Policy Violation & Device-Ring Denial (`DSP-2026-003`)
-![3. Policy Violation & Device-Ring Denial (`DSP-2026-003`)](docs/screenshots/Multi-Modal%20adjudication%20%26%20HILT%20Gate2.png)
+### 3. Policy Violation & Device-Ring Denial (DSP-2026-003)
+![3. Policy Violation & Device-Ring Denial (DSP-2026-003)](docs/screenshots/03_device_ring_denial.png)
 
-### 4. DeepEval & Model Benchmark Analytics (`qwen2.5:3b` vs. `qwen3:8b`)
-![4. DeepEval & Model Benchmark Analytics (`qwen2.5:3b` vs. `qwen3:8b`)](docs/screenshots/Multimodal%20Dispute%20Resolution%20-%20Eval%20Benchmark%20versus%20Model%20Outcome.png)
+### 4. DeepEval & Model Benchmark Analytics (qwen2.5:3b vs. qwen3:8b)
+![4. DeepEval & Model Benchmark Analytics (qwen2.5:3b vs. qwen3:8b)](docs/screenshots/04_model_benchmark.png)
 
-### 5. PostgreSQL Immutable Ledger Audit Log (`ledger_actions`)
-![5. PostgreSQL Immutable Ledger Audit Log (`ledger_actions`)](docs/screenshots/PostgreSQLLedger%20Action%20Screenview.png)
+### 5. PostgreSQL Immutable Ledger Audit Log (ledger_actions)
+![5. PostgreSQL Immutable Ledger Audit Log (ledger_actions)](docs/screenshots/05_ledger_audit_log.png)
 
 ### 6. Arize Phoenix OpenTelemetry Traces
-![6. Arize Phoenix OpenTelemetry Traces](docs/screenshots/OpenTelemetry%20Report.png)
+![6. Arize Phoenix OpenTelemetry Traces](docs/screenshots/06_arize_phoenix_traces.png)
 
 ## Local Model Benchmark (`qwen2.5:3b` vs. `qwen3:8b`)
 
